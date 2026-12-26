@@ -1,0 +1,35 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/bricolage-grotesque';
+@import '@fontsource-variable/figtree';
+
+@theme {
+  --font-sans: 'Figtree Variable', system-ui, sans-serif;
+  --font-display: 'Bricolage Grotesque Variable', system-ui, sans-serif;
+  --color-paper: #f1f5f2;
+  --color-ink: #14251d;
+  --color-muted: #54665c;
+  --color-line: #d5dfd8;
+  --color-leaf: #0d5c43;
+  --color-leaf-dark: #08432f;
+  --color-mint: #dcefe4;
+  --color-sun: #f5b83d;
+  --color-danger: #a93226;
+}
+
+@layer base {
+  body { @apply bg-paper text-ink font-sans antialiased; }
+  h1, h2, h3 { @apply font-display font-semibold; text-wrap: balance; }
+  button, select, summary { cursor: pointer; }
+  button:disabled { cursor: not-allowed; opacity: 0.55; }
+  :focus-visible { outline: 3px solid var(--color-sun); outline-offset: 2px; }
+}
+
+@layer components {
+  .btn { @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-leaf px-4 font-semibold text-white hover:bg-leaf-dark; }
+  .btn-quiet { @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-line bg-white px-4 font-semibold hover:border-leaf; }
+  .icon-btn { @apply inline-flex size-11 shrink-0 items-center justify-center rounded-xl text-muted hover:bg-mint hover:text-ink; }
+  .field { @apply min-h-11 w-full min-w-0 rounded-xl border border-line bg-white px-3 py-2 text-base; }
+  .panel { @apply min-w-0 rounded-3xl border border-line bg-white p-4 sm:p-5; }
+  .bento { @apply grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4; }
+  .tile-link { @apply flex min-h-32 flex-col justify-between gap-4 hover:border-leaf; }
+}
