@@ -6,8 +6,10 @@
   "scripts": {
     "dev": "vite",
     "dev:wifi": "vite --host",
+    "share": "npm run build && vite preview --host --port 5173 --strictPort",
     "build": "tsc -b && vite build",
     "lint": "oxlint",
+    "test": "vitest run",
     "preview": "vite preview"
   },
   "dependencies": {

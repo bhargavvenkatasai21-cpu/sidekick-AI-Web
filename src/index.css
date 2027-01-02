@@ -29,7 +29,26 @@
   .btn-quiet { @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-line bg-white px-4 font-semibold hover:border-leaf; }
   .icon-btn { @apply inline-flex size-11 shrink-0 items-center justify-center rounded-xl text-muted hover:bg-mint hover:text-ink; }
   .field { @apply min-h-11 w-full min-w-0 rounded-xl border border-line bg-white px-3 py-2 text-base; }
+  .field:disabled { @apply bg-paper text-muted; cursor: not-allowed; }
   .panel { @apply min-w-0 rounded-3xl border border-line bg-white p-4 sm:p-5; }
+  .check { @apply flex min-h-11 items-center gap-3 rounded-xl px-1 hover:bg-paper; }
+  .check input { @apply size-5 shrink-0 accent-leaf; }
+  /* The slip after a trip, torn off at the bottom. */
+  .slip { @apply min-w-0 rounded-t-3xl bg-white p-4 pb-8 sm:p-5 sm:pb-9; --tear: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / 16px 100%; mask: var(--tear); }
+  .pop { animation: pop 180ms ease-out; }
   .bento { @apply grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4; }
   .tile-link { @apply flex min-h-32 flex-col justify-between gap-4 hover:border-leaf; }
 }
+
+/* The phone menu slides in from the right, and out again. */
+@layer components {
+  .drawer { @apply mr-0 ml-auto h-dvh max-h-none w-[min(20rem,85vw)] max-w-none rounded-l-3xl bg-white text-ink; translate: 100% 0; transition: translate 220ms ease-out, display 220ms allow-discrete, overlay 220ms allow-discrete; }
+  .drawer[open] { translate: 0 0; }
+  @starting-style { .drawer[open] { translate: 100% 0; } }
+  .drawer::backdrop { background: rgb(20 37 29 / 0); transition: background 220ms, display 220ms allow-discrete, overlay 220ms allow-discrete; }
+  .drawer[open]::backdrop { background: rgb(20 37 29 / 0.5); }
+  @starting-style { .drawer[open]::backdrop { background: rgb(20 37 29 / 0); } }
+}
+
+@keyframes pop { from { opacity: 0; transform: translateY(8px) scale(0.98); } }
+@media (prefers-reduced-motion: reduce) { .pop { animation: none; } .drawer, .drawer::backdrop { transition: none; } }
